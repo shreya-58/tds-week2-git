@@ -1,0 +1,28 @@
+name: Cache Example
+
+# When the workflow runs
+on: 
+  push:   # runs every time you push code
+  workflow_dispatch:  # allows manual trigger
+
+jobs:
+  build:
+    runs-on: ubuntu-latest   # use a Linux machine
+
+    steps:
+    # Step 4a: Checkout code
+    - name: Checkout code
+      uses: actions/checkout@v3
+      # This downloads your repo so GitHub Actions can use it
+
+    # Step 4b: Cache dependencies
+    - name: Cache dependencies
+      id: prime-cache-94916ce
+      uses: actions/cache@v4
+      with:
+        path: ~/.npm      # folder to cache (Node.js dependencies)
+        key: cache-94916ce  # the cache name
+
+    # Step 4c: Show cache result
+    - name: Show cache hit/miss
+      run: echo "Cache hit? ${{ steps.prime-cache-94916ce.outputs.cache-hit }}"
